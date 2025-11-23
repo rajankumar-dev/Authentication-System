@@ -4,6 +4,8 @@ const cors = require("cors");
 const app = express();
 require("dotenv").config();
 const { MONGO_URL, PORT } = process.env;
+const cookieParser = require("cookie-parser");
+const authRoute = require("./routers/AuthRoutes");
 
 mongoose
   .connect(MONGO_URL)
@@ -23,3 +25,6 @@ app.use(
 );
 
 app.use(express.json());
+app.use(cookieParser());
+app.use(express.json());
+app.use("/", authRoute);
